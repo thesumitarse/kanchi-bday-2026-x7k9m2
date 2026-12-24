@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanchi Sodani — Birthday Editorial Experience</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes, Playfair Display, Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#000000',
+            cream: '#f5f2ed',
+            gold: '#d4af37',
+            limeNeon: '#D4FF00',
+            cobalt: '#1D4ED8',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            jakarta: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE & SCROLLBAR STYLING
+       ===================================================================== */
+    :root {
+      --bg-dark: #000000;
+      --bg-cream: #f5f2ed;
+      --accent-warm: #e5d3b3;
+      --accent-lime: #D4FF00;
+      --accent-cobalt: #2563EB;
+    }
+
+    html, body {
+      background-color: var(--bg-dark);
+      color: var(--bg-cream);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    ::selection {
+      background: #e5d3b3;
+      color: #0a0a0c;
+    }
+
+    /* Subtle frosted glass navigation */
+    .glass-nav {
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease;
+    }
+    .glass-nav.scrolled {
+      background: rgba(5, 6, 10, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hero neon lime calligraphy gradient */
+    .text-lime-gradient {
+      background: linear-gradient(135deg, #DCFF1E 0%, #B8F500 55%, #8DE000 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 28px rgba(212, 255, 0, 0.22));
+    }
+
+    /* Electric cobalt blue orchid atmospheric backdrop on hero right side */
+    .hero-cobalt-stage {
+      background:
+        radial-gradient(circle at 72% 48%, rgba(37, 99, 235, 0.42) 0%, rgba(29, 78, 216, 0.22) 32%, rgba(0, 0, 0, 0) 68%),
+        radial-gradient(circle at 68% 65%, rgba(212, 255, 0, 0.12) 0%, rgba(0, 0, 0, 0) 42%),
+        linear-gradient(90deg, #000000 0%, #000000 36%, rgba(0, 0, 0, 0.28) 65%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    /* Subtle pulse for active chapter dot */
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 255, 0, 0.65); }
+      50% { box-shadow: 0 0 0 6px rgba(212, 255, 0, 0); }
+    }
+    .dot-active {
+      background: #D4FF00 !important;
+      transform: scale(1.35);
+      animation: dotPulse 2.2s infinite;
+    }
+
+    /* Custom range slider for carousel speed */
+    input[type="range"].editorial-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 2px;
+      background: rgba(245, 242, 237, 0.25);
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].editorial-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f5f2ed;
+      cursor: pointer;
+      border: 2px solid #0a0a0c;
+    }
+
+    /* Subtle particle canvas */
+    #particles-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+    }
+    #particles-canvas { z-index: 3; }
+    #confetti-canvas { z-index: 90; }
+
+    /* =====================================================================
+       FIXED FULL-BLEED SCROLLING BACKGROUND STAGE
+       ===================================================================== */
+    #bg-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      background-color: #0a0a0c;
+    }
+    .bg-slide {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .bg-slide.active {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(10, 10, 12, 0.35) 0%, rgba(10, 10, 12, 0.82) 100%),
+        linear-gradient(180deg, rgba(10, 10, 12, 0.65) 0%, rgba(10, 10, 12, 0.35) 50%, rgba(10, 10, 12, 0.8) 100%);
+      z-index: 2;
+    }
+
+    /* Subtle film grain */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Scroll reveal animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* =====================================================================
+       3D POV-CAROUSEL-SPIN
+       ===================================================================== */
+    .carousel-scene {
+      perspective: 1200px;
+      width: 100%;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .carousel-scene:active {
+      cursor: grabbing;
+    }
+    .pov-carousel-ring {
+      position: relative;
+      width: 210px;
+      height: 280px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .pov-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #141418;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      backface-visibility: visible;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pov-card:hover {
+      border-color: rgba(212, 255, 0, 0.7);
+      box-shadow: 0 28px 70px rgba(212, 255, 0, 0.2);
+    }
+    .pov-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .carousel-scene { height: 300px; }
+      .pov-carousel-ring { width: 155px; height: 215px; }
+    }
+
+    /* Asymmetric masonry gallery card hover */
+    .gallery-card img {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gallery-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* =====================================================================
+       CHAPTER 06: CAKE PASTRY & BITE ANIMATION
+       ===================================================================== */
+    #pastry-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(78, 46, 20, 0.45) 0%, rgba(16, 10, 6, 0.92) 55%, rgba(0, 0, 0, 0.97) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      perspective: 1100px;
+    }
+    #pastry-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .pastry-spotlight {
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      width: 460px;
+      height: 120%;
+      transform: translateX(-50%);
+      background: conic-gradient(from 180deg at 50% 0%, transparent 152deg, rgba(255, 226, 168, 0.16) 174deg, rgba(255, 240, 200, 0.24) 180deg, rgba(255, 226, 168, 0.16) 186deg, transparent 208deg);
+      filter: blur(22px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease 0.15s;
+    }
+    #pastry-overlay.active .pastry-spotlight {
+      opacity: 1;
+    }
+    .pastry-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-style: preserve-3d;
+      transform: translateY(240px) scale(0.28) rotateX(28deg) rotateZ(-10deg);
+      opacity: 0;
+      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+    #pastry-overlay.active .pastry-stage {
+      transform: translateY(0) scale(1) rotateX(0deg) rotateZ(0deg);
+      opacity: 1;
+    }
+    .pastry-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 211, 179, 0.32);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #e5d3b3;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease 0.25s, transform 0.5s ease 0.25s;
+    }
+    #pastry-overlay.active .pastry-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #pastry-message {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+    .pastry-glow {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      width: 320px;
+      height: 320px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 230, 138, 0.38) 0%, rgba(212, 175, 55, 0.14) 44%, transparent 72%);
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.7; }
+      50% { transform: translate(-50%, -50%) scale(1.14); opacity: 1; }
+    }
+    .pastry-float {
+      position: relative;
+      z-index: 1;
+      animation: pastryFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes pastryFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1deg); }
+    }
+    .pastry-bite-piece {
+      opacity: 0;
+      transform: scale(0.2);
+      transform-origin: 215px 102px;
+      transition: opacity 0.16s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #pastry-overlay.bitten .pastry-bite-piece {
+      opacity: 1;
+      transform: scale(1);
+    }
+    #pastry-overlay.bitten .pastry-svg {
+      animation: pastryCrunch 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes pastryCrunch {
+      0% { transform: scale(1) rotate(0deg); }
+      18% { transform: scale(0.89) rotate(-8deg); }
+      45% { transform: scale(1.07) rotate(4.5deg); }
+      72% { transform: scale(0.97) rotate(-1.5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .pastry-sparkle {
+      animation: sparkleTwinkle 2.2s ease-in-out infinite;
+    }
+    .pastry-sparkle-delay { animation-delay: 0.9s; }
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.7); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .pastry-crumb {
+      opacity: 0;
+      transform: translate(0, 0) scale(0.4);
+      transition: opacity 0.25s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #pastry-overlay.bitten .pastry-crumb-1 { opacity: 1; transform: translate(-18px, 14px) scale(1); }
+    #pastry-overlay.bitten .pastry-crumb-2 { opacity: 1; transform: translate(22px, 18px) scale(1.1); }
+    #pastry-overlay.bitten .pastry-crumb-3 { opacity: 1; transform: translate(-6px, 26px) scale(0.95); }
+    #pastry-overlay.bitten .pastry-crumb-4 { opacity: 1; transform: translate(28px, -10px) scale(1); }
+    .pastry-bite-ring {
+      opacity: 0;
+      transform: scale(0.4);
+      transform-origin: 215px 105px;
+      transition: opacity 0.4s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #pastry-overlay.bitten .pastry-bite-ring {
+      opacity: 0;
+      animation: biteRipple 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes biteRipple {
+      0% { opacity: 0.85; transform: scale(0.45); }
+      100% { opacity: 0; transform: scale(1.85); }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-cream antialiased">
+
+  <!-- =====================================================================
+       TOP SCROLL PROGRESS BAR
+       ===================================================================== -->
+  <div id="top-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-[#2563EB] via-[#D4FF00] to-[#2563EB] z-[80] transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- Subtle Ambient Dust Canvas & Confetti Canvas -->
+  <canvas id="particles-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Film Grain Overlay -->
+  <div class="grain-overlay"></div>
+
+  <!-- Fixed Full-Bleed Scrolling Background Stage -->
+  <div id="bg-stage">
+    <div class="bg-overlay"></div>
+  </div>
+
+  <!-- Vertical Chapter Indicator Dots (Right Edge) -->
+  <div class="fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-3.5">
+    <button type="button" data-target="chapter-1" title="Chapter 01 — Hero" class="chapter-dot dot-active w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/80 transition"></button>
+    <button type="button" data-target="chapter-2" title="Chapter 02 — Radiance" class="chapter-dot w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/80 transition"></button>
+    <button type="button" data-target="chapter-3" title="Chapter 03 — Future Dr." class="chapter-dot w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/80 transition"></button>
+    <button type="button" data-target="chapter-4" title="Chapter 04 — Moments" class="chapter-dot w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/80 transition"></button>
+    <button type="button" data-target="chapter-5" title="Chapter 05 — Energy" class="chapter-dot w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/80 transition"></button>
+    <button type="button" data-target="chapter-6" title="Chapter 06 — Wishes" class="chapter-dot w-2.5 h-2.5 rounded-full bg-white/35 hover:bg-white/80 transition"></button>
+  </div>
+
+  <!-- =====================================================================
+       FIXED TOP NAVIGATION BAR (Transparent over hero, glass on scroll)
+       ===================================================================== -->
+  <header id="site-header" class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between">
+      <!-- Left: Minimal 3-line Menu Icon -->
+      <div class="flex items-center gap-4">
+        <button id="open-menu-btn" type="button" aria-label="Open chapter menu"
+          class="p-2 -ml-2 text-cream/90 hover:text-[#D4FF00] transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Center Anchor Links -->
+      <nav class="hidden md:flex items-center gap-10 text-[11px] uppercase tracking-[0.22em] text-cream/75 font-medium">
+        <a href="#chapter-2" class="hover:text-[#D4FF00] transition">Memories</a>
+        <a href="#pov-spin" class="hover:text-[#D4FF00] transition">Carousel</a>
+        <a href="#gallery" class="hover:text-[#D4FF00] transition">Gallery</a>
+        <a href="#chapter-6" class="hover:text-[#D4FF00] transition">Wishes</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Bright Neon Lime Pill CTA -->
+        <button type="button" onclick="triggerConfetti(true); document.getElementById('pov-spin').scrollIntoView({ behavior: 'smooth' });"
+          class="px-4 sm:px-5 py-2.5 rounded-full bg-[#D4FF00] text-black text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] hover:bg-[#e2ff4d] transition flex items-center gap-1.5 shadow-[0_0_24px_rgba(212,255,0,0.28)]">
+          <span>Celebrate</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-Over Chapter Jump Menu -->
+  <div id="menu-drawer" class="fixed inset-0 z-[95] hidden">
+    <div id="menu-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <aside class="relative w-72 sm:w-80 h-full bg-[#07080d] border-r border-white/10 p-8 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between mb-12">
+          <span class="font-display font-bold tracking-[0.22em] text-sm text-cream">KANCHI<span class="text-[#D4FF00]">.</span></span>
+          <button id="close-menu-btn" type="button" aria-label="Close menu" class="text-cream/60 hover:text-[#D4FF00] transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="flex flex-col gap-5 text-sm uppercase tracking-[0.2em]">
+          <a href="#chapter-1" class="menu-link text-cream/80 hover:text-[#D4FF00] transition">01 / Hero</a>
+          <a href="#chapter-2" class="menu-link text-cream/80 hover:text-[#D4FF00] transition">02 / Radiance</a>
+          <a href="#chapter-3" class="menu-link text-cream/80 hover:text-[#D4FF00] transition">03 / Future Dr.</a>
+          <a href="#chapter-4" class="menu-link text-cream/80 hover:text-[#D4FF00] transition">04 / Moments</a>
+          <a href="#chapter-5" class="menu-link text-cream/80 hover:text-[#D4FF00] transition">05 / Energy</a>
+          <a href="#pov-spin" class="menu-link text-[#D4FF00] hover:text-cream transition">3D POV Spin</a>
+          <a href="#gallery" class="menu-link text-cream/80 hover:text-[#D4FF00] transition">12-Photo Gallery</a>
+          <a href="#chapter-6" class="menu-link text-cream/80 hover:text-[#D4FF00] transition">06 / Wishes</a>
+        </div>
+      </div>
+      <div class="text-[10px] uppercase tracking-[0.25em] text-cream/40">
+        Birthday Edition &bull; 2026
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       MAIN SCROLLING STORY CONTENT (Sits above #bg-stage)
+       ===================================================================== -->
+  <main class="relative z-10">
+
+    <!-- ───────────────────────────────────────────────────────────────────
+         CHAPTER 01: SLEEK OBSIDIAN / NEON LIME / COBALT BLUE HERO
+         ─────────────────────────────────────────────────────────────────── -->
+    <section id="chapter-1" data-bg-index="0" class="story-chapter min-h-screen flex flex-col justify-between px-6 sm:px-10 md:px-16 pt-28 pb-10 relative bg-black overflow-hidden">
+      <!-- Right-side glowing electric cobalt blue orchid visual -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <!-- Decorative Cobalt Blue Orchid SVG / Atmospheric Glow -->
+        <svg viewBox="0 0 900 900" class="absolute -right-24 sm:-right-10 top-1/2 -translate-y-1/2 w-[560px] sm:w-[760px] lg:w-[880px] h-auto opacity-85 select-none" aria-hidden="true">
+          <defs>
+            <radialGradient id="petalGlow1" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.95"/>
+              <stop offset="45%" stop-color="#1D4ED8" stop-opacity="0.88"/>
+              <stop offset="85%" stop-color="#0F172A" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="petalGlow2" cx="45%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.9"/>
+              <stop offset="55%" stop-color="#1E3A8A" stop-opacity="0.78"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="coreLime" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#D4FF00" stop-opacity="0.65"/>
+              <stop offset="45%" stop-color="#8DE000" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="cobaltBlur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="12"/>
+            </filter>
+          </defs>
+          <!-- Outer soft blue aura -->
+          <circle cx="520" cy="450" r="340" fill="url(#petalGlow2)" opacity="0.45" filter="url(#cobaltBlur)"/>
+          <!-- Layered Orchid Petals -->
+          <g transform="translate(500,450)">
+            <ellipse cx="-10" cy="-190" rx="115" ry="185" transform="rotate(-12 -10 -190)" fill="url(#petalGlow1)" opacity="0.85"/>
+            <ellipse cx="180" cy="-60" rx="185" ry="118" transform="rotate(-18 180 -60)" fill="url(#petalGlow1)" opacity="0.8"/>
+            <ellipse cx="-190" cy="-50" rx="175" ry="110" transform="rotate(20 -190 -50)" fill="url(#petalGlow2)" opacity="0.75"/>
+            <ellipse cx="145" cy="175" rx="165" ry="105" transform="rotate(38 145 175)" fill="url(#petalGlow1)" opacity="0.78"/>
+            <ellipse cx="-135" cy="175" rx="165" ry="105" transform="rotate(-35 -135 175)" fill="url(#petalGlow2)" opacity="0.72"/>
+            <!-- Subtle luminous rim veins -->
+            <path d="M0,0 C-30,-110 -10,-250 10,-330" stroke="#93C5FD" stroke-width="1.5" opacity="0.45" fill="none"/>
+            <path d="M0,0 C95,-35 215,-70 305,-90" stroke="#93C5FD" stroke-width="1.5" opacity="0.4" fill="none"/>
+            <path d="M0,0 C80,85 185,155 245,215" stroke="#93C5FD" stroke-width="1.2" opacity="0.35" fill="none"/>
+            <!-- Neon Lime Core Glow -->
+            <circle cx="0" cy="0" r="145" fill="url(#coreLime)"/>
+          </g>
+        </svg>
+        <div class="hero-cobalt-stage absolute inset-0"></div>
+      </div>
+
+      <!-- Main Hero Grid -->
+      <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center my-auto relative z-10 py-6">
+        <!-- Left-Aligned Editorial Content -->
+        <div class="lg:col-span-6 xl:col-span-6 text-left">
+          <!-- Dramatic 3-line mixed-typography stacked headline -->
+          <h1 class="reveal-item in-view reveal-delay-1 flex flex-col leading-[0.88] select-none">
+            <span class="font-script text-7xl sm:text-8xl md:text-[7.2rem] lg:text-[7.8rem] text-lime-gradient -mb-3 sm:-mb-5 pl-1">
+              Happy Birthday
+            </span>
+            <span class="font-serif text-5xl sm:text-7xl md:text-[5.2rem] font-medium text-[#E8F5B5] tracking-tight">
+              Kanchiiii!!!
+            </span>
+            <span class="font-jakarta text-5xl sm:text-7xl md:text-[5.2rem] font-light text-[#CBD5E1] tracking-tight mt-0.5">
+              Sodaniiii!!!
+            </span>
+          </h1>
+
+          <!-- Subtitle mentioning Kanchi Sodani -->
+          <p class="reveal-item in-view reveal-delay-2 mt-6 max-w-md text-sm sm:text-base text-cream/75 font-light leading-relaxed">
+            Very very happy birthday to you! 🎉
+          </p>
+
+          <!-- Action Row -->
+          <div class="reveal-item in-view reveal-delay-3 mt-8 flex flex-wrap items-center gap-5">
+            <a href="#chapter-2"
+              class="px-7 py-3.5 rounded-full bg-[#D4FF00] text-black text-[11px] font-bold uppercase tracking-[0.16em] hover:bg-[#e2ff4d] transition shadow-[0_0_28px_rgba(212,255,0,0.3)] flex items-center gap-2">
+              <span>Explore Now</span>
+              <span>&rarr;</span>
+            </a>
+
+            <button type="button"
+              onclick="triggerConfetti(false); document.getElementById('pov-spin').scrollIntoView({ behavior: 'smooth' });"
+              class="group flex items-center gap-3 text-left">
+              <span class="w-11 h-11 rounded-full border border-white/30 bg-white/5 group-hover:border-[#D4FF00] group-hover:bg-[#D4FF00]/10 flex items-center justify-center transition">
+                <svg class="w-3.5 h-3.5 text-cream group-hover:text-[#D4FF00] ml-0.5 transition" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </span>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-cream/80 group-hover:text-cream leading-tight transition">
+                Play<br />The Story
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right-Side Seamlessly Blended Hero Portrait Card -->
+        <div class="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-center xl:pr-16 reveal-item in-view reveal-delay-2">
+          <div onclick="openLightbox(0)"
+            class="relative w-full max-w-[330px] sm:max-w-[380px] aspect-[3/4] rounded-[28px] overflow-hidden border border-white/20 bg-black/50 backdrop-blur-md shadow-[0_30px_90px_rgba(29,78,216,0.45),0_0_0_1px_rgba(212,255,0,0.18)] group cursor-pointer transition-transform duration-500 hover:scale-[1.02]">
+            <img id="hero-portrait-img" src="" alt="Kanchi Sodani Hero Portrait" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
+            <!-- Neon Lime Core Accent Bar -->
+            <div class="absolute top-5 right-5 w-10 h-1 rounded-full bg-[#D4FF00] shadow-[0_0_14px_rgba(212,255,0,0.9)]"></div>
+            <!-- Floating Glass Badge -->
+            <div class="absolute inset-x-4 bottom-4 p-4 rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-between">
+              <div>
+                <div class="text-[9px] uppercase tracking-[0.26em] text-[#D4FF00]">Featured Edition</div>
+                <div class="font-serif text-lg text-cream leading-tight mt-0.5">Kanchi Sodani</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full border border-[#D4FF00]/40 text-[#D4FF00] text-[10px] font-display tracking-widest">
+                2026
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────────────
+         CHAPTER 02: EFFORTLESS RADIANCE
+         ─────────────────────────────────────────────────────────────────── -->
+    <section id="chapter-2" data-bg-index="1" class="story-chapter min-h-screen flex items-center px-6 sm:px-10 md:px-16 py-24 relative">
+      <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 reveal-item">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#e5d3b3] mb-6">
+            <span class="w-8 h-[1px] bg-[#e5d3b3]"></span>
+            <span>Chapter 02 — Presence</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl leading-[1.02] text-cream font-medium">
+            Umar badh rahi hai, <span class="italic text-[#e5d3b3]">akkal kab badhegi?</span>
+          </h2>
+          <p class="mt-6 text-cream/80 text-base sm:text-lg font-light max-w-xl leading-relaxed">
+            Just kidding! Tu hamesha aise hi full filmy aur crazy rehna.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 reveal-item reveal-delay-2">
+          <div class="aspect-[3/4] max-w-md mx-auto rounded-2xl overflow-hidden border border-white/15 relative group cursor-pointer shadow-2xl" onclick="openLightbox(1)">
+            <img id="feature-img-1" src="" alt="Chapter 02 — Presence" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────────────
+         CHAPTER 03: FUTURE DOCTOR IN THE MAKING
+         ─────────────────────────────────────────────────────────────────── -->
+    <section id="chapter-3" data-bg-index="2" class="story-chapter min-h-screen flex items-center px-6 sm:px-10 md:px-16 py-24 relative">
+      <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Minimal Stethoscope Editorial Emblem Card -->
+        <div class="lg:col-span-5 order-2 lg:order-1 reveal-item reveal-delay-1">
+          <div class="rounded-2xl border border-white/20 bg-black/45 backdrop-blur-xl p-8 sm:p-10 shadow-2xl">
+            <div class="flex items-center justify-between mb-8">
+              <!-- Minimal Stethoscope SVG Accent -->
+              <svg class="w-12 h-12 text-[#e5d3b3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                <circle cx="20" cy="10" r="2"/>
+              </svg>
+              <span class="px-3 py-1 rounded-full border border-[#e5d3b3]/40 text-[#e5d3b3] text-[10px] uppercase tracking-[0.22em]">
+                Future Dr.
+              </span>
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.25em] text-cream/60">Destination</div>
+            <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#e5d3b3]">
+              <span>Dedication</span>
+              <span>Unstoppable</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Block -->
+        <div class="lg:col-span-7 order-1 lg:order-2 reveal-item">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#e5d3b3] mb-6">
+            <span class="w-8 h-[1px] bg-[#e5d3b3]"></span>
+            <span>Chapter 03 — Calling</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl leading-[1.02] text-cream font-medium">
+            Future Dr. <br /><span class="italic text-[#e5d3b3]">Kanchi Sodani</span>
+          </h2>
+          <p class="mt-6 text-cream/80 text-base sm:text-lg font-light max-w-xl leading-relaxed">
+            Jaldi se doctor ban jaa!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────────────
+         CHAPTER 04: UNFORGETTABLE MOMENTS
+         ─────────────────────────────────────────────────────────────────── -->
+    <section id="chapter-4" data-bg-index="3" class="story-chapter min-h-screen flex items-center px-6 sm:px-10 md:px-16 py-24 relative">
+      <div class="max-w-7xl w-full mx-auto">
+        <div class="max-w-2xl reveal-item">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#e5d3b3] mb-6">
+            <span class="w-8 h-[1px] bg-[#e5d3b3]"></span>
+            <span>Chapter 04</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl leading-[1.02] text-cream font-medium">
+            <span class="italic text-[#e5d3b3]">You</span>
+          </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 reveal-item reveal-delay-2">
+          <div class="aspect-[16/10] rounded-2xl overflow-hidden border border-white/15 relative group cursor-pointer shadow-2xl" onclick="openLightbox(3)">
+            <img id="feature-img-2" src="" alt="Unforgettable Moment 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          </div>
+          <div class="aspect-[16/10] rounded-2xl overflow-hidden border border-white/15 relative group cursor-pointer shadow-2xl" onclick="openLightbox(4)">
+            <img id="feature-img-3" src="" alt="Unforgettable Moment 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────────────
+         CHAPTER 05: PURE MAIN CHARACTER ENERGY
+         ─────────────────────────────────────────────────────────────────── -->
+    <section id="chapter-5" data-bg-index="4" class="story-chapter min-h-screen flex items-center justify-center text-center px-6 sm:px-10 md:px-16 py-24 relative">
+      <div class="max-w-4xl mx-auto reveal-item">
+        <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-[#e5d3b3] mb-7">
+          <span>Chapter 05</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#e5d3b3]"></span>
+          <span>Iconic Aura</span>
+        </div>
+        <h2 class="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight uppercase leading-[0.95] text-cream">
+          Overacting ki<br />
+          <span class="font-serif italic font-normal normal-case text-[#e5d3b3]">Dukaan</span> (Par Best Hai)
+        </h2>
+
+        <div class="mt-10 inline-flex items-center gap-6 px-7 py-3.5 rounded-full border border-white/20 bg-black/35 backdrop-blur-md text-[11px] uppercase tracking-[0.25em] text-cream/85">
+          <span>2004</span>
+          <span class="w-10 h-[1px] bg-white/30"></span>
+          <span class="text-[#e5d3b3] font-semibold">2026</span>
+          <span class="w-10 h-[1px] bg-white/30"></span>
+          <span>Forever Icon</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────────────
+         DEDICATED 3D POV-CAROUSEL-SPIN SHOWCASE (Solid Luxury Dark Section)
+         ─────────────────────────────────────────────────────────────────── -->
+    <section id="pov-spin" class="relative z-20 bg-obsidian border-y border-white/10 py-24 md:py-32 overflow-hidden">
+      <!-- 3D Scene -->
+      <div id="carousel-scene" class="carousel-scene">
+        <div id="pov-carousel-ring" class="pov-carousel-ring">
+          <!-- 8 3D Cards injected dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive Controls -->
+      <div class="max-w-xl mx-auto px-6 mt-10 flex flex-wrap items-center justify-center gap-5 sm:gap-7">
+        <button id="carousel-toggle-btn" type="button"
+          class="px-5 py-2.5 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 text-cream text-[11px] font-semibold uppercase tracking-[0.2em] transition flex items-center gap-2">
+          <span id="carousel-toggle-label">Pause Spin</span>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-cream/60">Speed</span>
+          <input id="carousel-speed-slider" type="range" min="0.1" max="1.6" step="0.05" value="0.35" class="editorial-slider w-28 sm:w-36" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────────────
+         12-PHOTO ASYMMETRIC EDITORIAL GALLERY (Warm Off-White Section)
+         ─────────────────────────────────────────────────────────────────── -->
+    <section id="gallery" class="relative z-20 bg-cream text-obsidian py-24 md:py-32 px-6 sm:px-10 md:px-16">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 border-b border-obsidian/15 pb-8">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.3em] text-obsidian/55 mb-3">Curated Contact Sheet</div>
+            <h2 class="font-serif text-4xl sm:text-6xl font-medium text-obsidian">
+              The Photo <span class="italic">Collection</span>
+            </h2>
+          </div>
+        </div>
+
+        <!-- Asymmetric Masonry Grid -->
+        <div id="gallery-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+          <!-- 12 gallery cards injected dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────────────
+         CHAPTER 06: CLOSING BIRTHDAY NOTE & CONFETTI CELEBRATION
+         ─────────────────────────────────────────────────────────────────── -->
+    <section id="chapter-6" data-bg-index="5" class="story-chapter min-h-screen flex flex-col justify-center items-center text-center px-6 sm:px-10 md:px-16 py-28 relative">
+      <div class="max-w-3xl mx-auto reveal-item">
+        <div class="text-[11px] uppercase tracking-[0.32em] text-[#e5d3b3] mb-6">Chapter 06</div>
+        <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl leading-[1.04] text-cream font-medium">
+          Very very happy <span class="italic text-[#e5d3b3]">birthday to you!</span>
+        </h2>
+        <p class="mt-7 text-cream/85 text-base sm:text-lg font-light leading-relaxed max-w-xl mx-auto">
+          Happy Birthday Kanchiiii!!! Sodaniiii!!! Ab jaldi se treat ka plan bata, warna main bura maan jaunga. Have the best year ever!
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <button type="button" onclick="triggerCakePastry()"
+            class="px-8 py-4 rounded-full bg-cream text-obsidian text-xs font-semibold uppercase tracking-[0.2em] hover:bg-[#e5d3b3] transition shadow-2xl transform hover:scale-105 active:scale-95">
+            Celebrate 🎉
+          </button>
+          <a href="#chapter-1"
+            class="px-7 py-4 rounded-full border border-white/25 bg-black/30 backdrop-blur-md text-cream text-xs font-semibold uppercase tracking-[0.2em] hover:bg-white/15 transition">
+            Back to Top ↑
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       CHAPTER 06: CAKE PASTRY POP-UP & BITE OVERLAY
+       ===================================================================== -->
+  <div id="pastry-overlay" aria-hidden="true">
+    <div class="pastry-spotlight"></div>
+    <div class="pastry-stage px-6 text-center">
+      <div class="pastry-glow"></div>
+
+      <div class="pastry-badge">
+        <span>✨</span>
+        <span>Birthday Treat</span>
+        <span>✨</span>
+      </div>
+
+      <div id="pastry-message" class="relative z-10 font-serif italic text-3xl sm:text-5xl text-[#f7ebd2] mb-3 drop-shadow-[0_6px_28px_rgba(229,211,179,0.5)] tracking-wide">
+        Open your mouth! 😋
+      </div>
+
+      <!-- Professional Realistic Chocolate & Berry Patisserie Cake Slice -->
+      <div class="pastry-float relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+        <svg class="pastry-svg w-full h-full drop-shadow-[0_34px_60px_rgba(0,0,0,0.85)]" viewBox="0 0 300 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Soft studio ceramic plate gradient -->
+            <radialGradient id="plateGrad" cx="50%" cy="42%" r="60%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="68%" stop-color="#EFEAE2" />
+              <stop offset="100%" stop-color="#CFC6B8" />
+            </radialGradient>
+            <!-- Plate rim metallic shadow -->
+            <linearGradient id="plateRim" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#D6CEC2" />
+              <stop offset="50%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#BEB5A7" />
+            </linearGradient>
+            <!-- Rich dark chocolate sponge gradient -->
+            <linearGradient id="spongeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#704224" />
+              <stop offset="50%" stop-color="#4A2914" />
+              <stop offset="100%" stop-color="#29150A" />
+            </linearGradient>
+            <!-- Silky vanilla-mascarpone cream layer -->
+            <linearGradient id="creamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFFBEB" />
+              <stop offset="55%" stop-color="#FDE68A" />
+              <stop offset="100%" stop-color="#F5D06B" />
+            </linearGradient>
+            <!-- Glossy Belgian dark chocolate ganache -->
+            <linearGradient id="ganacheGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#62381C" />
+              <stop offset="35%" stop-color="#3B1E0D" />
+              <stop offset="100%" stop-color="#1B0C05" />
+            </linearGradient>
+            <!-- Top frosting silk gradient -->
+            <linearGradient id="topFrostGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="65%" stop-color="#FAF3E8" />
+              <stop offset="100%" stop-color="#E8DCCB" />
+            </linearGradient>
+            <!-- Glossy cherry radial gradient -->
+            <radialGradient id="cherryGrad" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#FF6B8A" />
+              <stop offset="38%" stop-color="#E11D48" />
+              <stop offset="100%" stop-color="#7F1D1D" />
+            </radialGradient>
+            <!-- Grounded soft shadow under slice -->
+            <radialGradient id="sliceShadow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.58" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </radialGradient>
+            <!-- Realistic bite cutout mask -->
+            <mask id="pastry-bite-mask">
+              <rect x="0" y="0" width="300" height="260" fill="white" />
+              <g class="pastry-bite-piece">
+                <circle cx="218" cy="96" r="24" fill="black" />
+                <circle cx="236" cy="118" r="22" fill="black" />
+                <circle cx="204" cy="122" r="20" fill="black" />
+                <circle cx="198" cy="86" r="18" fill="black" />
+              </g>
+            </mask>
+          </defs>
+
+          <!-- Floating golden sparkles -->
+          <g class="pastry-sparkle" transform="translate(46, 72)">
+            <path d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z" fill="#FDE68A" />
+          </g>
+          <g class="pastry-sparkle pastry-sparkle-delay" transform="translate(248, 56)">
+            <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#D4FF00" />
+          </g>
+
+          <!-- Bite impact ripple ring -->
+          <circle class="pastry-bite-ring" cx="215" cy="105" r="28" stroke="#FDE68A" stroke-width="2.5" fill="none" />
+
+          <!-- Ceramic serving plate -->
+          <ellipse cx="150" cy="214" rx="126" ry="26" fill="url(#plateRim)" />
+          <ellipse cx="150" cy="210" rx="116" ry="22" fill="url(#plateGrad)" />
+          <ellipse cx="150" cy="209" rx="90" ry="14" stroke="#E2D9CC" stroke-width="1.2" fill="none" />
+          <!-- Ground shadow cast by cake slice -->
+          <ellipse cx="152" cy="198" rx="92" ry="16" fill="url(#sliceShadow)" />
+
+          <!-- Cake Slice Group (receives the bite mask) -->
+          <g mask="url(#pastry-bite-mask)">
+            <!-- Back crust depth -->
+            <path d="M62 126 L154 62 L236 96 L236 178 L154 148 L62 198 Z" fill="#2A160A" />
+
+            <!-- Front-facing rich chocolate sponge slice -->
+            <path d="M62 126 L236 96 L236 178 L62 204 Z" fill="url(#spongeGrad)" />
+
+            <!-- Subtle sponge cake pore texture dots -->
+            <g fill="#231208" opacity="0.45">
+              <circle cx="88" cy="144" r="1.4" /><circle cx="114" cy="138" r="1.2" /><circle cx="144" cy="134" r="1.6" />
+              <circle cx="176" cy="128" r="1.3" /><circle cx="204" cy="122" r="1.5" /><circle cx="96" cy="164" r="1.5" />
+              <circle cx="130" cy="158" r="1.2" /><circle cx="164" cy="152" r="1.4" /><circle cx="196" cy="146" r="1.3" />
+              <circle cx="84" cy="184" r="1.4" /><circle cx="118" cy="180" r="1.6" /><circle cx="156" cy="174" r="1.3" />
+              <circle cx="190" cy="168" r="1.5" /><circle cx="220" cy="162" r="1.2" />
+            </g>
+
+            <!-- Creamy mascarpone & vanilla filling layers -->
+            <path d="M62 149 L236 120 L236 132 L62 161 Z" fill="url(#creamGrad)" />
+            <path d="M62 174 L236 146 L236 157 L62 185 Z" fill="url(#creamGrad)" />
+            <!-- Soft strawberry compote thin ribbon -->
+            <path d="M62 146 L236 117 L236 120 L62 149 Z" fill="#BE123C" opacity="0.82" />
+            <path d="M62 171 L236 143 L236 146 L62 174 Z" fill="#BE123C" opacity="0.82" />
+
+            <!-- Top silky frosting triangle -->
+            <path d="M62 126 L154 62 L236 96 Z" fill="url(#topFrostGrad)" />
+
+            <!-- Glossy dark chocolate ganache drip over the front edge -->
+            <path d="M62 126 L236 96 L236 112 C222 120 214 106 200 116 C188 125 178 109 162 119 C146 129 134 114 118 125 C102 136 86 122 74 134 C68 140 64 136 62 134 Z" fill="url(#ganacheGrad)" />
+            <!-- Specular glossy highlight streaks on chocolate drip -->
+            <path d="M78 126 C92 124 102 122 112 121" stroke="#B6825C" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+            <path d="M138 117 C150 115 162 113 172 112" stroke="#B6825C" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+            <path d="M196 107 C206 105 216 103 224 102" stroke="#B6825C" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+
+            <!-- Whipped cream rosette -->
+            <ellipse cx="148" cy="88" rx="22" ry="12" fill="#EDE6DA" />
+            <path d="M132 88 C132 74 164 74 164 88 C164 95 132 95 132 88 Z" fill="#FFFFFF" />
+            <path d="M138 80 C138 70 158 70 158 80 C158 85 138 85 138 80 Z" fill="#FAF6F0" />
+
+            <!-- Fresh glossy cherry with natural stem -->
+            <circle cx="148" cy="64" r="14" fill="url(#cherryGrad)" />
+            <ellipse cx="143" cy="59" rx="4.5" ry="2.8" transform="rotate(-25 143 59)" fill="#FFFFFF" opacity="0.85" />
+            <path d="M149 51 C154 36 168 30 176 34" stroke="#4D7C0F" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <!-- Gold leaf edible accent -->
+            <path d="M168 82 L176 74 L182 82 L174 88 Z" fill="#D4AF37" opacity="0.95" />
+
+            <!-- Subtle chocolate shavings -->
+            <path d="M104 104 L118 98 L121 103 L107 109 Z" fill="#4A2914" />
+            <path d="M180 96 L194 92 L195 97 L181 101 Z" fill="#4A2914" />
+          </g>
+
+          <!-- Dynamic crumbs bursting outward on bite -->
+          <circle class="pastry-crumb pastry-crumb-1" cx="216" cy="182" r="4.5" fill="#4A2914" />
+          <circle class="pastry-crumb pastry-crumb-2" cx="222" cy="188" r="3.5" fill="#FDE68A" />
+          <circle class="pastry-crumb pastry-crumb-3" cx="212" cy="186" r="3" fill="#3B1E0D" />
+          <circle class="pastry-crumb pastry-crumb-4" cx="226" cy="148" r="2.8" fill="#BE123C" />
+
+          <g class="pastry-bite-piece">
+            <text x="206" y="64" fill="#D4FF00" font-size="18" font-weight="700" font-family="Space Grotesk, sans-serif" letter-spacing="1.5">YUM!</text>
+          </g>
+        </svg>
+      </div>
+
+      <button type="button" onclick="closeCakePastry()"
+        class="relative z-10 mt-5 px-7 py-2.5 rounded-full border border-[#e5d3b3]/40 bg-white/10 hover:bg-[#e5d3b3] hover:text-black text-cream text-[11px] font-semibold uppercase tracking-[0.22em] transition shadow-lg">
+        Yummy! Close
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LIGHTBOX MODAL (For Carousel & Gallery Clicks)
+       ===================================================================== -->
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/92 backdrop-blur-xl p-4 sm:p-8">
+    <button id="lightbox-close" type="button" aria-label="Close lightbox"
+      class="absolute top-5 right-5 sm:top-8 sm:right-8 w-11 h-11 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-cream flex items-center justify-center transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <button id="lightbox-prev" type="button" aria-label="Previous photo"
+      class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-cream flex items-center justify-center transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="Expanded memory" class="max-h-[75vh] w-auto max-w-full rounded-xl shadow-2xl border border-white/15 object-contain" />
+      <p id="lightbox-caption" class="mt-5 font-serif italic text-lg sm:text-xl text-[#e5d3b3] text-center"></p>
+    </div>
+
+    <button id="lightbox-next" type="button" aria-label="Next photo"
+      class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-cream flex items-center justify-center transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * EASY PHOTO CONFIGURATION
+     * Automatically loads all 59 photos: photos/p1.jpg to photos/p59.jpg
+     * (If your files are .png or .jpeg, change '.jpg' below accordingly!)
+     * =====================================================================
+     */
+    const DEFAULT_CAPTIONS = [
+      'Chapter 01 — Celebration Begins',
+      'Chapter 02 — Effortless Radiance',
+      'Chapter 03 — Future Dr. in the Making',
+      'Chapter 04 — Golden Hour Frame',
+      'Chapter 05 — Pure Main Character Energy',
+      'Chapter 06 — Here’s to Everything Ahead'
+    ];
+
+    const DEFAULT_PHOTOS = Array.from({ length: 59 }, (_, i) => ({
+      url: `photos/p${i + 1}.jpg`,
+      caption: DEFAULT_CAPTIONS[i] || `Memory ${String(i + 1).padStart(2, '0')}`
+    }));
+
+    let PHOTOS = [...DEFAULT_PHOTOS];
+    let currentBgIndex = 0;
+
+    // Load permanently saved photos from localStorage if available
+    try {
+      const saved = localStorage.getItem('kanchi_birthday_photos');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          PHOTOS = parsed;
+        }
+      }
+    } catch (e) {
+      console.warn('Could not load saved photos:', e);
+    }
+
+    function savePhotosPermanently() {
+      try {
+        localStorage.setItem('kanchi_birthday_photos', JSON.stringify(PHOTOS));
+        return true;
+      } catch (e) {
+        console.warn('Storage limit reached:', e);
+        return false;
+      }
+    }
+
+    /* Helper: render all visual zones from the active PHOTOS array */
+    function renderAllPhotos() {
+      // 1. Fixed Full-Bleed Background Stage (first 6 photos)
+      const bgStage = document.getElementById('bg-stage');
+      const existingOverlay = bgStage.querySelector('.bg-overlay');
+      bgStage.querySelectorAll('.bg-slide').forEach(el => el.remove());
+
+      for (let i = 0; i < 6; i++) {
+        const photo = PHOTOS[i % PHOTOS.length];
+        const slide = document.createElement('div');
+        slide.className = 'bg-slide' + (i === currentBgIndex ? ' active' : '');
+        slide.style.backgroundImage = `url("${photo.url}")`;
+        bgStage.insertBefore(slide, existingOverlay);
+      }
+
+      // 2. Hero & Story inline featured frames
+      const heroImg = document.getElementById('hero-portrait-img');
+      if (heroImg) heroImg.src = PHOTOS[0 % PHOTOS.length].url;
+      document.querySelectorAll('#feature-img-1').forEach(el => { el.src = PHOTOS[1 % PHOTOS.length].url; });
+      document.querySelectorAll('#feature-img-2').forEach(el => { el.src = PHOTOS[3 % PHOTOS.length].url; });
+      document.querySelectorAll('#feature-img-3').forEach(el => { el.src = PHOTOS[4 % PHOTOS.length].url; });
+
+      // 3. 3D POV Carousel Ring (8 cards)
+      buildCarousel();
+
+      // 4. Masonry Editorial Gallery (shows all photos up to 59)
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+      const aspectClasses = [
+        'aspect-[3/4]', 'aspect-square', 'aspect-[4/5]',
+        'aspect-[4/3]', 'aspect-[3/4]', 'aspect-[16/10]'
+      ];
+
+      PHOTOS.forEach((photo, idx) => {
+        const card = document.createElement('figure');
+        card.className = 'gallery-card break-inside-avoid rounded-2xl overflow-hidden bg-obsidian/5 cursor-pointer group relative shadow-sm hover:shadow-xl transition-shadow duration-500';
+        card.onclick = () => openLightbox(idx);
+
+        const aspect = aspectClasses[idx % aspectClasses.length];
+        card.innerHTML = `
+          <div class="${aspect} overflow-hidden">
+            <img src="${photo.url}" alt="Memory ${idx + 1}" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <figcaption class="p-4 flex items-center justify-center bg-white">
+            <span class="font-serif italic text-obsidian text-base">Memory ${idx + 1}</span>
+          </figcaption>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       3D POV-CAROUSEL-SPIN ENGINE (Drag, Touch, Auto-Spin, Speed Slider)
+       ===================================================================== */
+    let carouselAngle = 0;
+    let carouselSpeed = 0.35; // degrees per frame
+    let isCarouselPaused = false;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartAngle = 0;
+
+    function buildCarousel() {
+      const ring = document.getElementById('pov-carousel-ring');
+      ring.innerHTML = '';
+      const count = 8;
+      const radius = window.innerWidth < 640 ? 255 : 370;
+
+      for (let i = 0; i < count; i++) {
+        const photo = PHOTOS[i % PHOTOS.length];
+        const card = document.createElement('div');
+        card.className = 'pov-card cursor-pointer';
+        const theta = (360 / count) * i;
+        card.style.transform = `rotateY(${theta}deg) translateZ(${radius}px)`;
+        card.innerHTML = `
+          <img src="${photo.url}" alt="${photo.caption}" />
+          <div class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-black/85 via-black/30 to-transparent">
+            <div class="text-[9px] uppercase tracking-[0.22em] text-[#e5d3b3]">Frame ${String(i + 1).padStart(2, '0')}</div>
+            <div class="font-serif italic text-xs sm:text-sm text-cream truncate">${photo.caption}</div>
+          </div>
+        `;
+        card.addEventListener('click', (e) => {
+          if (Math.abs(carouselAngle - dragStartAngle) < 3) {
+            openLightbox(i % PHOTOS.length);
+          }
+        });
+        ring.appendChild(card);
+      }
+    }
+
+    function animateCarousel() {
+      if (!isCarouselPaused && !isDragging) {
+        carouselAngle -= carouselSpeed;
+      }
+      const ring = document.getElementById('pov-carousel-ring');
+      if (ring) {
+        ring.style.transform = `rotateY(${carouselAngle}deg)`;
+      }
+      requestAnimationFrame(animateCarousel);
+    }
+
+    const scene = document.getElementById('carousel-scene');
+    scene.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      dragStartX = e.clientX;
+      dragStartAngle = carouselAngle;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const delta = e.clientX - dragStartX;
+      carouselAngle = dragStartAngle + delta * 0.35;
+    });
+    window.addEventListener('pointerup', () => {
+      isDragging = false;
+    });
+
+    document.getElementById('carousel-toggle-btn').addEventListener('click', () => {
+      isCarouselPaused = !isCarouselPaused;
+      document.getElementById('carousel-toggle-label').textContent = isCarouselPaused ? 'Resume Spin' : 'Pause Spin';
+    });
+
+    document.getElementById('carousel-speed-slider').addEventListener('input', (e) => {
+      carouselSpeed = parseFloat(e.target.value);
+    });
+
+    window.addEventListener('resize', buildCarousel);
+
+    /* =====================================================================
+       SCROLL-LINKED BACKGROUND CROSSFADE, PARALLAX & PROGRESS BAR
+       ===================================================================== */
+    function setActiveChapter(index) {
+      currentBgIndex = index;
+      document.querySelectorAll('.bg-slide').forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.chapter-dot').forEach((dot, i) => {
+        dot.classList.toggle('dot-active', i === index);
+      });
+    }
+
+    const chapterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const idx = parseInt(entry.target.getAttribute('data-bg-index'), 10);
+          if (!isNaN(idx)) setActiveChapter(idx);
+        }
+      });
+    }, { threshold: 0.42 });
+
+    document.querySelectorAll('.story-chapter').forEach(ch => chapterObserver.observe(ch));
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el));
+
+    // Top progress bar, sticky header glass toggle & subtle background parallax
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('top-progress').style.width = `${pct}%`;
+
+      const header = document.getElementById('site-header');
+      if (header) header.classList.toggle('scrolled', scrollTop > 40);
+
+      const activeSlide = document.querySelector('.bg-slide.active');
+      if (activeSlide) {
+        const shift = (scrollTop % window.innerHeight) * 0.04;
+        activeSlide.style.transform = `scale(1.03) translateY(${-shift}px)`;
+      }
+    }, { passive: true });
+
+    // Dot navigation clicks
+    document.querySelectorAll('.chapter-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        const target = document.getElementById(dot.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    /* =====================================================================
+       SLIDE-OVER CHAPTER MENU DRAWER
+       ===================================================================== */
+    const menuDrawer = document.getElementById('menu-drawer');
+    function openMenuDrawer() {
+      menuDrawer.classList.remove('hidden');
+    }
+    function closeMenuDrawer() {
+      menuDrawer.classList.add('hidden');
+    }
+    document.getElementById('open-menu-btn').addEventListener('click', openMenuDrawer);
+    document.getElementById('close-menu-btn').addEventListener('click', closeMenuDrawer);
+    document.getElementById('menu-backdrop').addEventListener('click', closeMenuDrawer);
+    document.querySelectorAll('.menu-link').forEach(link => {
+      link.addEventListener('click', closeMenuDrawer);
+    });
+
+    /* =====================================================================
+       AMBIENT FLOATING DUST PARTICLES
+       ===================================================================== */
+    let sparklesEnabled = true;
+    const pCanvas = document.getElementById('particles-canvas');
+    const pCtx = pCanvas.getContext('2d');
+    let dust = [];
+
+    function initParticles() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+      dust = Array.from({ length: 40 }, () => ({
+        x: Math.random() * pCanvas.width,
+        y: Math.random() * pCanvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        vy: Math.random() * 0.35 + 0.1,
+        vx: (Math.random() - 0.5) * 0.18,
+        alpha: Math.random() * 0.55 + 0.15
+      }));
+    }
+
+    function animateParticles() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      if (sparklesEnabled) {
+        dust.forEach(p => {
+          p.y -= p.vy;
+          p.x += p.vx;
+          if (p.y < -5) p.y = pCanvas.height + 5;
+          pCtx.beginPath();
+          pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          pCtx.fillStyle = `rgba(229, 211, 179, ${p.alpha})`;
+          pCtx.fill();
+        });
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    const sparkleToggleBtn = document.getElementById('sparkle-toggle');
+    if (sparkleToggleBtn) {
+      sparkleToggleBtn.addEventListener('click', () => {
+        sparklesEnabled = !sparklesEnabled;
+        const sparkleIcon = document.getElementById('sparkle-icon');
+        if (sparkleIcon) sparkleIcon.style.opacity = sparklesEnabled ? '1' : '0.35';
+      });
+    }
+
+    /* =====================================================================
+       CONFETTI CELEBRATION BURST
+       ===================================================================== */
+    const cCanvas = document.getElementById('confetti-canvas');
+    const cCtx = cCanvas.getContext('2d');
+    let confettiPieces = [];
+
+    function resizeConfetti() {
+      cCanvas.width = window.innerWidth;
+      cCanvas.height = window.innerHeight;
+    }
+
+    function triggerConfetti(extraBig = false) {
+      resizeConfetti();
+      const colors = ['#D4FF00', '#2563EB', '#FFFFFF', '#8DE000', '#60A5FA'];
+      const count = extraBig ? 140 : 85;
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+          y: window.innerHeight * 0.55,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 5,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      confettiPieces.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35; // gravity
+        p.rot += p.vRot;
+        p.life -= 0.008;
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+
+        if (p.life <= 0) confettiPieces.splice(idx, 1);
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+
+    /* =====================================================================
+       CHAPTER 06: CAKE PASTRY & BITE ANIMATION CONTROLLER
+       ===================================================================== */
+    let pastryBiteTimer = null;
+    let pastryAutoCloseTimer = null;
+
+    function triggerCakePastry() {
+      const overlay = document.getElementById('pastry-overlay');
+      const msg = document.getElementById('pastry-message');
+      if (!overlay || !msg) return;
+
+      clearTimeout(pastryBiteTimer);
+      clearTimeout(pastryAutoCloseTimer);
+
+      // Reset state and show pastry rising out
+      overlay.classList.remove('bitten');
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      msg.textContent = 'Open your mouth! 😋';
+      triggerConfetti(false);
+
+      // After a moment, take a bite out of the pastry
+      pastryBiteTimer = setTimeout(() => {
+        overlay.classList.add('bitten');
+        msg.textContent = 'Aahhh... one bite taken! 🍰';
+      }, 1450);
+
+      // Gently auto-close after the bite animation finishes
+      pastryAutoCloseTimer = setTimeout(() => {
+        closeCakePastry();
+      }, 4200);
+    }
+
+    function closeCakePastry() {
+      const overlay = document.getElementById('pastry-overlay');
+      if (!overlay) return;
+      clearTimeout(pastryBiteTimer);
+      clearTimeout(pastryAutoCloseTimer);
+      overlay.classList.remove('active', 'bitten');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('pastry-overlay')?.addEventListener('click', (e) => {
+      if (e.target.id === 'pastry-overlay') closeCakePastry();
+    });
+
+    window.addEventListener('resize', () => {
+      initParticles();
+      resizeConfetti();
+    });
+
+    /* =====================================================================
+       BOOT
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAllPhotos();
+      initParticles();
+      resizeConfetti();
+      animateParticles();
+      animateConfetti();
+      animateCarousel();
+    });
+
+    /* =====================================================================
+       LIGHTBOX MODAL
+       ===================================================================== */
+    let activeLightboxIndex = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(index) {
+      activeLightboxIndex = index;
+      updateLightbox();
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function updateLightbox() {
+      const photo = PHOTOS[activeLightboxIndex % PHOTOS.length];
+      lightboxImg.src = photo.url;
+      lightboxCaption.textContent = photo.caption;
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-prev').addEventListener('click', () => {
+      activeLightboxIndex = (activeLightboxIndex - 1 + PHOTOS.length) % PHOTOS.length;
+      updateLightbox();
+    });
+    document.getElementById('lightbox-next').addEventListener('click', () => {
+      activeLightboxIndex = (activeLightboxIndex + 1) % PHOTOS.length;
+      updateLightbox();
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  </script>
+</body>
+</html>
